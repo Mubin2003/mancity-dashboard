@@ -1,37 +1,100 @@
-# Football Team Management Dashboard
+# ⚽ Football Team Management Dashboard
 
-A comprehensive web-based management system built for professional football operations. This dashboard allows users to manage players, match schedules, training sessions, and trophy records efficiently.
+A comprehensive web-based management system built for professional football operations. This dashboard enables efficient management of players, match schedules, training sessions, and trophy records.
+
+---
 
 ## 🚀 Tech Stack
+
 - **Framework:** Next.js (App Router)
 - **Database ORM:** Prisma
 - **Database:** MySQL
 - **Styling:** Tailwind CSS & Shadcn UI
 - **Language:** TypeScript
 
+---
+
 ## 📋 Prerequisites
-Before running this project, ensure you have the following installed:
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- [Git](https://git-scm.com/)
+
+Before running this project, make sure you have:
+
+- Node.js (v18 or higher)
+- Git
+- MySQL installed and running
+
+---
 
 ## 🛠 Setup Instructions
 
-### 1. Clone the repository
-git clone [https://github.com/Mubin2003/mancity-dashboard.git](https://github.com/Mubin2003/mancity-dashboard.git)
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/Mubin2003/mancity-dashboard.git
 cd mancity-dashboard
+```
 
-### 2. Install dependencies
+---
+
+### 2️⃣ Install Dependencies
+
+```bash
 npm install
+```
 
-### 3. Environment Configuration
-Create a .env file in the root directory and add your database connection string:
-DATABASE_URL="mysql://root:@localhost:3306/mcfc_management"
+---
 
-### 4. Database Initialization
-Ensure your database server is running, then push the schema:
+### 3️⃣ Environment Configuration
+
+Create a `.env` file in the root directory and add:
+
+```env
+DATABASE_URL="mysql://root:@localhost:3306/your_database_name"
+```
+
+⚠️ Replace `your_database_name` with your actual database name.
+
+---
+
+### 4️⃣ Database Initialization
+
+Make sure your MySQL server is running, then execute:
+
+```bash
 npx prisma db push
+```
 
-### 5. Running the Application
-Start the development server:
+---
+
+### 5️⃣ Run the Application
+
+```bash
 npm run dev
-Open http://localhost:3000 in your browser
+```
+
+Open your browser and go to:
+
+```
+http://localhost:3000
+```
+
+---
+
+## 📌 Features
+
+- Player Management  
+- Match Scheduling  
+- Training Session Tracking  
+- Trophy Records Management  
+- Real-time Dashboard Overview  
+
+---
+
+## 📂 Project Structure (High-Level)
+
+```
+/app
+/components
+/lib
+/prisma
+/public
+```
