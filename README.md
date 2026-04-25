@@ -48,10 +48,8 @@ npm install
 Create a `.env` file in the root directory and add:
 
 ```env
-DATABASE_URL="mysql://root:@localhost:3306/your_database_name"
+DATABASE_URL="mysql://root:@localhost:3306/mcfc_management"
 ```
-
-⚠️ Replace `your_database_name` with your actual database name.
 
 ---
 
