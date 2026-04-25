@@ -1,0 +1,143 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────
+// PLAYER MANAGEMENT
+// ─────────────────────────────────────────────
+model Player {
+  id            String   @id @default(cuid())
+  firstName     String
+  lastName      String
+  position      String   // Forward, Midfielder, Defender, Goalkeeper
+  nationality   String
+  age           Int
+  jerseyNumber  Int      @unique
+  contractStart DateTime @default(now())
+  contractEnd   DateTime?
+  salary        Float    @default(0)
+  goals         Int      @default(0)
+  assists       Int      @default(0)
+  appearances   Int      @default(0)
+  status        String   @default("Active") // Active, Injured, Loaned, Suspended
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  trainingAttendance TrainingAttendance[]
+  matchEvents        MatchEvent[]
+}
+
+// ─────────────────────────────────────────────
+// MATCH MANAGEMENT
+// ─────────────────────────────────────────────
+model Match {
+  id           String   @id @default(cuid())
+  opponent     String
+  competition  String   // Premier League, Champions League, FA Cup, Carabao Cup, Community Shield
+  matchDate    DateTime
+  venue        String   @default("Etihad Stadium")
+  isHome       Boolean  @default(true)
+  scoreFor     Int?
+  scoreAgainst Int?
+  result       String?  // Win, Draw, Loss
+  mvpPlayer    String?
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  matchEvents MatchEvent[]
+}
+
+// ─────────────────────────────────────────────
+// MATCH EVENTS (Goals, Cards, Substitutions)
+// ─────────────────────────────────────────────
+model MatchEvent {
+  id        String @id @default(cuid())
+  matchId   String
+  playerId  String
+  eventType String // Goal, Yellow Card, Red Card, Substitution, Assist
+  minute    Int
+  notes     String?
+
+  match  Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─────────────────────────────────────────────
+// STAFF MANAGEMENT
+// ─────────────────────────────────────────────
+model Staff {
+  id        String   @id @default(cuid())
+  firstName String
+  lastName  String
+  role      String   // Manager, Assistant Manager, Coach, Physio, Analyst, Scout
+  department String  // Technical, Medical, Analytics, Operations
+  nationality String
+  email     String   @unique
+  phone     String?
+  hireDate  DateTime @default(now())
+  salary    Float    @default(0)
+  status    String   @default("Active")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─────────────────────────────────────────────
+// TROPHY MANAGEMENT
+// ─────────────────────────────────────────────
+model Trophy {
+  id          String   @id @default(cuid())
+  name        String   // e.g., "Premier League Trophy", "Champions League Trophy"
+  competition String   // Premier League, Champions League, FA Cup, etc.
+  season      String   // e.g., "2024-25"
+  dateWon     DateTime
+  description String?
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ─────────────────────────────────────────────
+// TRAINING SESSIONS
+// ─────────────────────────────────────────────
+model TrainingSession {
+  id          String   @id @default(cuid())
+  sessionDate DateTime
+  sessionType String   // Tactical, Fitness, Recovery, Match Preparation, Set Pieces
+  duration    Int      // in minutes
+  location    String   @default("Etihad Training Complex")
+  coach       String?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  trainingAttendance TrainingAttendance[]
+}
+
+// ─────────────────────────────────────────────
+// TRAINING ATTENDANCE
+// ─────────────────────────────────────────────
+model TrainingAttendance {
+  id               String @id @default(cuid())
+  trainingSessionId String
+  playerId         String
+  present          Boolean @default(true)
+  notes            String?
+
+  trainingSession TrainingSession @relation(fields: [trainingSessionId], references: [id], onDelete: Cascade)
+  player           Player         @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([trainingSessionId, playerId])
+}
